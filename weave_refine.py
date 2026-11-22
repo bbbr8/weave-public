@@ -105,7 +105,7 @@ def main():
     try:
         if a.demo:
             result=demonstration();print(json.dumps(result,indent=2));return 0 if result['state']=='CONVERGED_UNDER_CHECKS' else 1
-        packet=json.loads(a.packet.read_text())
+        packet=json.loads(a.packet.read_text(encoding="utf-8-sig"))
         if not isinstance(packet,dict):raise ValueError('Refinement packet must be an object')
         answers=packet.get('oracle_answers',[])
         def oracle(query,history):

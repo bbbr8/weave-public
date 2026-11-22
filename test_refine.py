@@ -2,6 +2,8 @@ import copy
 import json
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
 from weave_demo import create_fixture
 from weave_verify import file_digest
@@ -21,6 +23,16 @@ class Refinement(unittest.TestCase):
     def oracle(self,q,h):
         return {'value':22200,'basis':'independent integer sum of supplied source values',
                 'sources':[{'id':x['id'],'sha256':x['sha256']} for x in self.request['sources'] if x['id'] in ['a','b']]}
+
+    def test_cli_reads_utf8_bom_packet(self):
+        packet = self.root / 'packet.json'
+        payload = dict(request=self.request, catalog=self.catalog,
+                       candidates=self.candidates[:1], observations=self.obs)
+        packet.write_text(json.dumps(payload), encoding='utf-8-sig')
+        cli = Path(__file__).with_name('weave_refine.py')
+        result = subprocess.run([sys.executable, str(cli), str(packet)], capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['selected'], 'good')
 
     def test_feedback_refines_request_and_preserves_inputs(self):
         before=copy.deepcopy(self.request)

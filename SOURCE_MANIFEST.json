@@ -36,8 +36,8 @@
     "weave_verify.py": "68380e8c591bfce98c0bdaeedf46e84d2f9a7052872ed23be6a2a4fdfcf74777",
     "weave_select.py": "7dacbb770016ba26c79fa22d2514753bacc9e7bdda9dbad5f19df82d26d1f891",
     "test_select.py": "a83c47f0235dd124fa2f8c47b9d2180096d417db244d8eee937edfe43c0bd99e",
-    "weave_refine.py": "aa705739018ee8fb49aa6f091c00de9f25cfe3180c72d51a66cc8cd28f603d40",
-    "test_refine.py": "b97f13c4a3533e4c64d9551d9e70036f801b13a3329342cdd7381635f48003e5",
+    "weave_refine.py": "0bcac06c38efd9c56de7a978cd067a6ebd34d654d521a297c704c01caeaea884",
+    "test_refine.py": "25782a44ca8c031e1c239da0706ef214b2536a35cc20e7ac201aaba2d1619af7",
     "test_refine_hardening.py": "83c5592b0364f39b477f1df7bfdd86d6470c9abb5166411f88d42f760d541dd5",
     "PUBLIC_DISTRIBUTION.md": "aef28d00ac5121e17bd6e5f278f8ada0cf02fbc24d32a8def9e18ab775798764",
     "test_public_distribution.py": "dac81fbf6d9e962935f4418b7ffee9bc73ea5205651240e2015e1daf0690cdef"

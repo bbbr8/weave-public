@@ -1,6 +1,8 @@
-"""Weave v0.1: validate a tiny model's engine-neutral plan. No execution."""
+# Private - personal, financial, and mental-health data
+"""Validate an engine-neutral plan or multiply exact matrices locally."""
 import argparse
 import json
+import sys
 from pathlib import Path
 
 OPERATIONS = {
@@ -52,7 +54,12 @@ def compile_plan(packet):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["matmul"]:
+        from matrix_math import run_packet
+        matrix = argparse.ArgumentParser(prog="weave matmul", description="Multiply exact JSON matrices")
+        matrix.add_argument("packet", help="JSON file or - for stdin")
+        raise SystemExit(run_packet(matrix.parse_args(sys.argv[2:]).packet))
+    parser = argparse.ArgumentParser(description=__doc__, epilog="Use matmul PACKET for local matrix multiplication.")
     parser.add_argument('packet', type=Path)
     args = parser.parse_args()
     try:

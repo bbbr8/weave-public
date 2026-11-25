@@ -75,3 +75,13 @@ Refinement freezes the request, catalog and observation list before callbacks an
 No HTTP service, hosted-model adapter, remote-machine bridge or deployment
 configuration is included. Use the CLI or local Python modules. See
 [PUBLIC_DISTRIBUTION.md](PUBLIC_DISTRIBUTION.md).
+
+## Matrix multiplication
+
+Run `python weave.py matmul -` and supply a JSON object on standard input, or
+replace `-` with a JSON filename. For example,
+`{"left":[[1,2],[3,4]],"right":[[5],[6]]}` returns
+`{"ok":true,"product":[[17],[39]]}`. Rows must be rectangular and the inner
+dimensions must match. Integers, finite decimals and quoted fractions are exact.
+Use an object with `real` and `imag` fields for a complex entry. A complex input
+produces complex output throughout. An empty outer list represents a 0-by-0 matrix.
